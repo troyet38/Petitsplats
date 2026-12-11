@@ -1,0 +1,83 @@
+.petitplat {
+  display: flex;
+  height: 600px;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: white;
+  color: inherit;
+}
+
+.petitplat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.imageLink {
+  display: block;
+  flex: 0 0 200px;
+}
+
+.petitplat img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.listeContent {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+
+
+.listText h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  color:rgb(39, 36, 36);
+}
+
+.listText h3 {
+  margin: 0.9rem 0 0.45rem;
+  font-size: 1rem;
+  color: rgb(39, 36, 36);
+}
+
+.listText p {
+  margin: 0;
+  color: #555;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ingredient {
+  min-width: 0;
+}
+
+.ingredient p:first-child {
+  font-weight: 600;
+}
+
+.ingredient p:last-child {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 420px) {
+  .petitplat {
+    height: 560px;
+  }
+}

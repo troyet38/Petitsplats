@@ -1,0 +1,19 @@
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.copyrightFooter {
+  display: flex;
+  height: 100px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+

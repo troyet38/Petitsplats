@@ -1,0 +1,87 @@
+.header {
+  position: relative;
+  background-image: url("../../../public/image/recettes/ImageHeader.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+}
+
+.logo {
+  display: block;
+  margin-top: 20px;
+  margin-left: 20px;
+}
+
+.homeContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.homeContent h1 {
+  width: 75%;
+  color: #ffd15a;
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  width: 75%;
+  height: 56px;
+  padding: 4px 6px 4px 16px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.searchBar input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #353535;
+  font: inherit;
+}
+
+.searchBar img {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+.home {
+  height: 500px;
+}
+
+.petitplat {
+  height: 160px;
+}
+
+@media (max-width: 600px) {
+  .home {
+    height: 300px;
+  }
+
+  .petitplat {
+    height: 120px;
+  }
+
+  .homeContent {
+    gap: 1rem;
+  }
+
+  .searchBar {
+    width: 85%;
+  }
+}
