@@ -16,6 +16,12 @@
   gap: 8px;
 }
 
+.selectedTags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .select {
   width: 100%;
 }

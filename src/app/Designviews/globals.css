@@ -32,6 +32,17 @@ body {
   background-color: #e5e5e5;
 }
 
+body:has([data-not-found-page]) > header {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  background: none;
+}
+
+body:has([data-not-found-page]) > header > img {
+  margin: 48px 0 0 64px;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;

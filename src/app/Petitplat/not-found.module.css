@@ -1,0 +1,42 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+    url("/image/recettes/ImageHeader.jpg") center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.message h1,
+.message p {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
+}
+
+.message h1 {
+  color: #ffd15a;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.message p {
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 1.5rem;
+  }
+}

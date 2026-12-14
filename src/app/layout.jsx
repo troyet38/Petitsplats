@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./Designviews/globals.css";
 import Header from "../components/Header/Header";
+import RecherchepetitPlats from "../components/RecherchepetitPlats/RecherchepetitPlats";
 import styles from "./Designviews/layout.module.css";
 
 const geistSans = Geist({
@@ -22,10 +23,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <Header/>
-        <main className={styles.mainContent}>
-          {children}
-        </main>
+        <RecherchepetitPlats>
+          <Header />
+          <main className={styles.mainContent}>{children}</main>
+        </RecherchepetitPlats>
         <footer className={styles.copyrightFooter}>
           Copyright © 2026 - Les Petits Plats
         </footer>

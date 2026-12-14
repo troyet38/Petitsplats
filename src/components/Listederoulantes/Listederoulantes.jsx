@@ -1,20 +1,47 @@
+"use client";
+
+import { useState } from "react";
 import Select from "react-select";
-import recipes from "../../data/recipes.json";
 import styles from "./Listederoulantes.module.css";
 
-const makeOptions = (values) =>
-  [...new Set(values)]
-    .sort()
-    .map((value) => ({ value, label: value }));
+const normalizeTag = (tag) => tag.trim().toLocaleLowerCase("fr");
 
-const ingredients = makeOptions(
-  recipes.flatMap((recipe) => recipe.ingredients.map((item) => item.ingredient))
-);
-const appliances = makeOptions(recipes.map((recipe) => recipe.appliance));
-const utensils = makeOptions(recipes.flatMap((recipe) => recipe.ustensils));
+const filterGroups = [
+  {
+    name: "ingredient",
+    label: "Ingrédients",
+    getTags: (recipes) =>
+      recipes.flatMap((recipe) =>
+        recipe.ingredients.map((item) => item.ingredient)
+      ),
+  },
+  {
+    name: "appliance",
+    label: "Appareils",
+    getTags: (recipes) => recipes.map((recipe) => recipe.appliance),
+  },
+  {
+    name: "utensil",
+    label: "Ustensiles",
+    getTags: (recipes) => recipes.flatMap((recipe) => recipe.ustensils),
+  },
+];
 
-function FilterSelect({ name, label, options, filters, onChange }) {
-  const selected = filters[name];
+function makeOptions(tags, selectedTags) {
+  const selected = new Set(selectedTags.map(normalizeTag));
+  const uniqueTags = new Map(
+    tags.map((tag) => [normalizeTag(tag), tag.trim()])
+  );
+
+  return [...uniqueTags.entries()]
+    .filter(([normalizedTag]) => normalizedTag && !selected.has(normalizedTag))
+    .map(([, tag]) => ({ value: tag, label: tag }))
+    .sort((first, second) => first.label.localeCompare(second.label, "fr"));
+}
+
+function FilterSelect({ name, label, tags, selectedTags, onSelect, onRemove }) {
+  const [searchValue, setSearchValue] = useState("");
+  const options = makeOptions(tags, selectedTags);
 
   return (
     <div className={styles.filterGroup}>
@@ -24,50 +51,62 @@ function FilterSelect({ name, label, options, filters, onChange }) {
         classNamePrefix="recipeSelect"
         inputId={`${name}-search`}
         instanceId={name}
+        inputValue={searchValue}
         isSearchable
+        noOptionsMessage={() => "Aucun tag disponible"}
         options={options}
-        onChange={(option) => onChange(name, option ? option.value : "")}
+        onChange={(option) => {
+          if (option) {
+            onSelect(name, option.value);
+            setSearchValue("");
+          }
+        }}
+        onInputChange={(value) => {
+          setSearchValue(value);
+          return value;
+        }}
         placeholder={label}
-        value={options.find((option) => option.value === selected) || null}
+        value={null}
       />
-      {selected && (
-        <button
-          className={styles.selection}
-          onClick={() => onChange(name, "")}
-          type="button"
-          aria-label={`Supprimer ${selected}`}
-        >
-          {selected} <span aria-hidden="true">×</span>
-        </button>
+      {selectedTags.length > 0 && (
+        <div className={styles.selectedTags}>
+          {selectedTags.map((tag) => (
+            <button
+              className={styles.selection}
+              key={tag}
+              onClick={() => onRemove(name, tag)}
+              type="button"
+              aria-label={`Supprimer ${tag}`}
+            >
+              {tag} <span aria-hidden="true">×</span>
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );
 }
 
-export default function Listederoulantes({ filters, onChange, recipeCount }) {
+export default function Listederoulantes({
+  filters,
+  onSelect,
+  onRemove,
+  recipes,
+  recipeCount,
+}) {
   return (
     <section className={styles.filters}>
-      <FilterSelect
-        name="ingredient"
-        label="Ingrédients"
-        options={ingredients}
-        filters={filters}
-        onChange={onChange}
-      />
-      <FilterSelect
-        name="appliance"
-        label="Appareils"
-        options={appliances}
-        filters={filters}
-        onChange={onChange}
-      />
-      <FilterSelect
-        name="utensil"
-        label="Ustensiles"
-        options={utensils}
-        filters={filters}
-        onChange={onChange}
-      />
+      {filterGroups.map(({ name, label, getTags }) => (
+        <FilterSelect
+          key={name}
+          name={name}
+          label={label}
+          tags={getTags(recipes)}
+          selectedTags={filters[name]}
+          onSelect={onSelect}
+          onRemove={onRemove}
+        />
+      ))}
       <strong>
         {recipeCount} {recipeCount === 1 ? "recette" : "recettes"}
       </strong>

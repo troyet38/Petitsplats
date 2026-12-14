@@ -4,40 +4,69 @@ import { useState } from "react";
 import styles from "./page.module.css";
 import Listederoulantes from "../components/Listederoulantes/Listederoulantes";
 import PetitplatCard from "../components/PetitplatCard/PetitplatCard";
+import {
+  matchesRecipeSearch,
+  normalizeSearchText,
+  useRecipeSearch,
+} from "../components/RecherchepetitPlats/RecherchepetitPlats";
 import recipes from "../data/recipes.json";
 import "./Designviews/styles.css";
 
 export default function Home() {
+  const { searchQuery } = useRecipeSearch();
   const [filters, setFilters] = useState({
-    ingredient: "",
-    appliance: "",
-    utensil: "",
+    ingredient: [],
+    appliance: [],
+    utensil: [],
   });
 
-  function updateFilter(name, value) {
-    setFilters((current) => ({ ...current, [name]: value }));
+  function addFilter(name, value) {
+    setFilters((current) => ({
+      ...current,
+      [name]: [...current[name], value],
+    }));
   }
 
-  const visibleRecipes = recipes.filter(
-    (recipe) =>
-      (!filters.ingredient ||
-        recipe.ingredients.some(
-          (item) =>
-            item.ingredient.toLowerCase() === filters.ingredient.toLowerCase()
-        )) &&
-      (!filters.appliance ||
-        recipe.appliance.toLowerCase() === filters.appliance.toLowerCase()) &&
-      (!filters.utensil ||
-        recipe.ustensils.some(
-          (item) => item.toLowerCase() === filters.utensil.toLowerCase()
-        ))
-  );
+  function removeFilter(name, value) {
+    setFilters((current) => ({
+      ...current,
+      [name]: current[name].filter((tag) => tag !== value),
+    }));
+  }
+
+  const normalizedQuery = normalizeSearchText(searchQuery);
+  const visibleRecipes = recipes.filter((recipe) => {
+    const hasIngredients = filters.ingredient.every((tag) =>
+      recipe.ingredients.some(
+        (item) =>
+          item.ingredient.toLocaleLowerCase("fr") ===
+          tag.toLocaleLowerCase("fr")
+      )
+    );
+    const hasAppliances = filters.appliance.every(
+      (tag) =>
+        recipe.appliance.toLocaleLowerCase("fr") ===
+        tag.toLocaleLowerCase("fr")
+    );
+    const hasUtensils = filters.utensil.every((tag) =>
+      recipe.ustensils.some(
+        (item) => item.toLocaleLowerCase("fr") === tag.toLocaleLowerCase("fr")
+      )
+    );
+    const matchesSearch =
+      normalizedQuery.length < 3 ||
+      matchesRecipeSearch(recipe, normalizedQuery, true);
+
+    return hasIngredients && hasAppliances && hasUtensils && matchesSearch;
+  });
 
   return (
     <main className={styles.page}>
       <Listederoulantes
         filters={filters}
-        onChange={updateFilter}
+        onSelect={addFilter}
+        onRemove={removeFilter}
+        recipes={visibleRecipes}
         recipeCount={visibleRecipes.length}
       />
       <section className={styles.cards}>

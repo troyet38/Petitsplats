@@ -92,14 +92,32 @@
   padding-left: 1.15rem;
 }
 
-.preparationSection li {
+.preparationSection > ol > li {
   padding-left: 0.1rem;
   font-size: 0.88rem;
   line-height: 1.4;
 }
 
-.preparationSection li + li {
+.preparationSection > ol > li + li {
   margin-top: 0.25rem;
+}
+
+.preparationTitle {
+  font-weight: 500;
+}
+
+.preparationInstructions {
+  margin-top: 0.15rem;
+  padding-left: 1.2rem;
+}
+
+.preparationInstructions li {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.preparationInstructions li + li {
+  margin-top: 0.1rem;
 }
 
 .orderButton {
