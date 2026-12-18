@@ -13,7 +13,13 @@ import {
 export default function Header() {
   const pathname = usePathname();
   const headerStyle = pathname === '/' ? styles.home : styles.petitplat;
-  const { searchInput, setSearchInput, searchQuery } = useRecipeSearch();
+  const {
+    searchInput,
+    setSearchInput,
+    searchQuery,
+    selectedRecipe,
+    setSelectedRecipe,
+  } = useRecipeSearch();
   const [showSuggestions, setShowSuggestions] = useState(false);
   const normalizedQuery = normalizeSearchText(searchQuery);
   const canShowSuggestions = showSuggestions && normalizedQuery.length >= 3;
@@ -42,6 +48,7 @@ export default function Header() {
                 value={searchInput}
                 onChange={(event) => {
                   setSearchInput(event.target.value);
+                  setSelectedRecipe("");
                   setShowSuggestions(true);
                 }}
                 onKeyDown={(event) => {
@@ -62,7 +69,8 @@ export default function Header() {
                       key={recipe.id}
                       aria-selected={false}
                       onClick={() => {
-                        setSearchInput(recipe.name);
+                        setSearchInput("");
+                        setSelectedRecipe(recipe.name);
                         setShowSuggestions(false);
                       }}
                       role="option"
@@ -77,6 +85,20 @@ export default function Header() {
                   </div>
                 )}
               </div>
+            )}
+            {selectedRecipe && (
+              <button
+                aria-label={`Supprimer ${selectedRecipe}`}
+                className={styles.selectedRecipe}
+                onClick={() => {
+                  setSelectedRecipe("");
+                  setSearchInput("");
+                }}
+                type="button"
+              >
+                <span>{selectedRecipe}</span>
+                <span aria-hidden="true">×</span>
+              </button>
             )}
           </div>
         </div>

@@ -69,7 +69,11 @@ export default function Home() {
         recipes={visibleRecipes}
         recipeCount={visibleRecipes.length}
       />
-      <section className={styles.cards}>
+      <section
+        className={`${styles.cards} ${
+          visibleRecipes.length === 1 ? styles.cardsSingle : ""
+        }`}
+      >
         {visibleRecipes.map((recipe) => (
           <PetitplatCard key={recipe.id} {...recipe} />
         ))}

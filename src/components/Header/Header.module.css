@@ -85,6 +85,34 @@
   background: #eee;
 }
 
+.selectedRecipe {
+  display: flex;
+ 
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffd15a;
+  color: #242424;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selectedRecipe span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.selectedRecipe span:last-child {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
 .noSuggestion {
   padding: 10px 12px;
   color: #777;

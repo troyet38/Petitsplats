@@ -41,15 +41,29 @@ export function matchesRecipeSearch(
 
 export default function RecherchepetitPlats({ children }) {
   const [searchInput, setSearchInput] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearchInput, setDebouncedSearchInput] = useState("");
+  const [selectedRecipe, setSelectedRecipe] = useState("");
 
   useEffect(() => {
-    const timeout = setTimeout(() => setSearchQuery(searchInput), 300);
+    const timeout = setTimeout(
+      () => setDebouncedSearchInput(searchInput),
+      300
+    );
     return () => clearTimeout(timeout);
   }, [searchInput]);
 
+  const searchQuery = selectedRecipe || debouncedSearchInput;
+
   return (
-    <SearchContext.Provider value={{ searchInput, setSearchInput, searchQuery }}>
+    <SearchContext.Provider
+      value={{
+        searchInput,
+        setSearchInput,
+        searchQuery,
+        selectedRecipe,
+        setSelectedRecipe,
+      }}
+    >
       {children}
     </SearchContext.Provider>
   );

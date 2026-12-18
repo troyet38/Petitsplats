@@ -4,7 +4,7 @@ function getPreparationTitle(instruction) {
     const text = instruction.toLocaleLowerCase("fr");
 
     if (/\b(servir|servez|présenter)\b/.test(text)) return "Service";
-    if (/\b(reposer|mariner|réfrigér|réserver)\w*\b/.test(text)) return "Repos et marinade";
+    if (/\b(reposer|mariner|réfrigér|réserver)\w*\b/.test(text)) return "Laisser reposer";
     if (/\b(cuire|cuisin|cuisson|dor\w*|chauff\w*|mijot\w*|bouill\w*|saisir|four|grill)\w*\b/.test(text)) return "Cuisson";
     if (/\b(ajouter|mélanger|verser|incorporer|assembler|assaisonner)\w*\b/.test(text)) return "Ajout des ingrédients";
     if (/\b(découper|couper|éplucher|laver|râper|rayer|presser|émincer|hacher|retirer)\w*\b/.test(text)) return "Préparation des ingrédients";
