@@ -1,13 +1,14 @@
 import styles from './PetitplatCard.module.css'
 import Link from 'next/link'
 
-function PetitplatCard({image,name,description,ingredients,slug}) {
+function PetitplatCard({image,name,description,ingredients,slug,time}) {
     
     return (
         <> 
             <article className={styles.petitplat}> 
                 <Link className={styles.imageLink} href={`/Petitplat/${slug}`}>
                     <img src={image} alt={name} />
+                    <span className={styles.time}>{time} min</span>
                 </Link>
                 <div className={styles.listeContent}>
                     <div className={styles.listText}>

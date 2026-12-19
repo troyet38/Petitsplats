@@ -15,8 +15,21 @@
 }
 
 .imageLink {
+  position: relative;
   display: block;
   flex: 0 0 200px;
+}
+
+.time {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: yellow;
+  color: #272424;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .petitplat img {
